@@ -366,81 +366,6 @@ section[id] { scroll-margin-top: 72px; }
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* Decorative training-loss chart */
-.viz-card {
-  padding: 1.2rem 1.3rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--card-bg);
-  box-shadow: var(--shadow-hover);
-}
-
-.viz-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-}
-
-.viz-title { color: var(--ink); }
-
-.viz-tag {
-  padding: 0.15rem 0.5rem;
-  border-radius: 5px;
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-.viz-chart { width: 100%; height: auto; overflow: visible; }
-
-.viz-grid line { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 5; }
-.viz-axis line { stroke: var(--ink-muted); stroke-width: 1; opacity: 0.6; }
-
-.viz-label {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  fill: var(--ink-muted);
-}
-
-.curve {
-  fill: none;
-  stroke-linecap: round;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: draw 2.4s cubic-bezier(0.3, 0.6, 0.2, 1) 0.5s forwards;
-}
-
-.curve-train { stroke: var(--accent); stroke-width: 2.6; }
-.curve-val { stroke: var(--ink-muted); stroke-width: 1.8; opacity: 0.75; animation-delay: 0.7s; }
-
-.curve-dot {
-  fill: var(--accent);
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: dot-in 0.4s ease 2.7s forwards, pulse 2.4s ease-in-out 3.2s infinite;
-}
-
-@keyframes draw { to { stroke-dashoffset: 0; } }
-@keyframes dot-in { to { opacity: 1; } }
-@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.5); } }
-
-.viz-legend {
-  display: flex;
-  gap: 1.1rem;
-  margin-top: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--ink-muted);
-}
-
-.viz-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
-.swatch { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
-.swatch-train { background: var(--accent); }
-.swatch-val { background: var(--ink-muted); opacity: 0.75; }
-
 /* ---------- About ---------- */
 .about-grid {
   display: grid;
@@ -697,8 +622,6 @@ section[id] { scroll-margin-top: 72px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .rise { animation: none; opacity: 1; }
-  .curve { animation: none; stroke-dashoffset: 0; }
-  .curve-dot { animation: none; opacity: 1; }
   .card, .stat-badge, .chip, .btn-solid, .btn-outline { transition: none; }
 }
 
